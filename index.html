@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <title>🦕 Dino Run</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+    <div id="game-wrapper">
+        <div id="header">
+            <span>🦕</span>
+            DINO RUN
+        </div>
+
+        <div id="score-board">
+            <span>SCORE <span class="val" id="score-val">00000</span></span>
+            <span>BEST <span class="val" id="hi-val">00000</span></span>
+        </div>
+
+        <div id="canvas-container">
+            <canvas id="gameCanvas"></canvas>
+        </div>
+
+        <div id="speed-bar-wrap">
+            SPEED
+            <div id="speed-bar-bg">
+                <div id="speed-bar"></div>
+            </div>
+            MAX
+        </div>
+
+        <div id="instructions">
+            <span class="key">SPACE</span> or <span class="key">↑</span> or <span class="key">TAP</span> &nbsp;to jump
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='game.js') }}"></script>
+    <script>
+        // Initialize Telegram WebApp
+        if (window.Telegram && window.Telegram.WebApp) {
+            const tg = window.Telegram.WebApp;
+            tg.ready();
+            tg.expand();
+            tg.enableClosingConfirmation();
+        }
+    </script>
+</body>
+</html>

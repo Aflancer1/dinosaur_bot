@@ -1,0 +1,158 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #1a1a2e;
+    --surface: #16213e;
+    --accent: #0f3460;
+    --green: #4ecca3;
+    --text: #e0e0e0;
+    --dim: #888;
+    --pixel: 1px solid #4ecca333;
+}
+
+body {
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    font-family: 'Press Start 2P', monospace;
+    color: var(--text);
+    overflow: hidden;
+    user-select: none;
+}
+
+/* Scanline overlay */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 0, 0, 0.07) 2px,
+        rgba(0, 0, 0, 0.07) 4px
+    );
+    pointer-events: none;
+    z-index: 100;
+}
+
+#game-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    max-width: 700px;
+    padding: 0 16px;
+}
+
+#header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 10px;
+    color: var(--green);
+    letter-spacing: 2px;
+    text-shadow: 0 0 8px var(--green);
+}
+
+#header span {
+    font-size: 18px;
+    animation: bounce-idle 1.2s steps(2) infinite;
+}
+
+@keyframes bounce-idle {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
+#score-board {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    font-size: 8px;
+    color: var(--dim);
+    letter-spacing: 1px;
+    padding: 4px 0;
+}
+
+#score-board .val {
+    color: var(--green);
+    text-shadow: 0 0 6px var(--green);
+    font-size: 10px;
+}
+
+#canvas-container {
+    position: relative;
+    border: 2px solid var(--green);
+    box-shadow: 0 0 24px var(--green)44, inset 0 0 12px rgba(0,0,0,0.5);
+    background: var(--surface);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+canvas {
+    display: block;
+    image-rendering: pixelated;
+}
+
+/* CRT corner glow */
+#canvas-container::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 60%, rgba(78, 204, 163, 0.05) 100%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+#instructions {
+    font-size: 7px;
+    color: var(--dim);
+    letter-spacing: 1px;
+    text-align: center;
+    line-height: 1.8;
+}
+
+#instructions .key {
+    color: var(--green);
+    border: 1px solid var(--green)66;
+    padding: 1px 5px;
+    border-radius: 2px;
+    font-size: 7px;
+}
+
+#speed-bar-wrap {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 7px;
+    color: var(--dim);
+}
+
+#speed-bar-bg {
+    flex: 1;
+    height: 4px;
+    background: var(--accent);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+#speed-bar {
+    height: 100%;
+    width: 5%;
+    background: var(--green);
+    box-shadow: 0 0 6px var(--green);
+    border-radius: 2px;
+    transition: width 0.3s ease;
+}
